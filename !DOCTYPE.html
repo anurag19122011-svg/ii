@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Infinity Pi Calculator (Full Screen)</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            overflow: hidden;
+            font-family: Consolas, monospace;
+            color: #00ff88;
+        }
+
+        #container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+        }
+
+        #pi {
+            font-size: 4vw;
+            line-height: 1.2;
+            word-break: break-all;
+            padding: 20px;
+        }
+
+        #status {
+            color: #00ffaa;
+            font-size: 1.2vw;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        button {
+            position: absolute;
+            bottom: 40px;
+            padding: 15px 30px;
+            background: #00ff88;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5vw;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00cc66;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="pi">π ≈ ?</div>
+    <div id="status">Click START to begin the infinite calculation…</div>
+</div>
+
+<button onclick="startPi()">START</button>
+
+<script>
+    let running = false;
+
+    function startPi() {
+        if (running) return;
+        running = true;
+
+        let x = 1.0;
+        let k = 1;
+
+        document.getElementById("status").innerText = "Running… calculating π forever (safe mode)";
+
+        function loop() {
+            if (!running) return;
+
+            x += ((-1) ** k) / (2 * k + 1);
+            let pi = (x * 4).toString();
+
+            // Fill screen with long digits for dramatic effect
+            document.getElementById("pi").innerText = "π ≈ " + pi.repeat(50);
+
+            k++;
+
+            // Slight throttle for safety
+            setTimeout(loop, 20);
+        }
+
+        loop();
+    }
+</script>
+
+</body>
+</html>
+
